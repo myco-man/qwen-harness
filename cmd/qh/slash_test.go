@@ -12,7 +12,7 @@ func TestParseSlash(t *testing.T) {
 		{"/help", "/help", "", true},
 		{"/new my session", "/new", "my session", true},
 		{"  /list  ", "/list", "", true},
-		{"/pin 2014 rules only", "/pin", "2014 rules only", true},
+		{"/pin house conventions apply", "/pin", "house conventions apply", true},
 
 		// Not commands.
 		{"what is a mutex", "", "", false},

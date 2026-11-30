@@ -35,7 +35,7 @@ be terse
 
 ## pinned
 
-2014 rules only. See @docs/rulings.md
+house conventions apply. See @docs/decisions.md
 
 ## user
 
@@ -66,7 +66,7 @@ second question
 	if s.System != "be terse" {
 		t.Errorf("System = %q", s.System)
 	}
-	if !strings.Contains(s.Pinned, "@docs/rulings.md") {
+	if !strings.Contains(s.Pinned, "@docs/decisions.md") {
 		t.Errorf("Pinned = %q", s.Pinned)
 	}
 	if len(s.Turns) != 3 {
@@ -233,7 +233,7 @@ func TestRoundTripWithFencedContent(t *testing.T) {
 func TestTranscriptHoldsNoFileContent(t *testing.T) {
 	s := &Session{
 		Path:  filepath.Join(t.TempDir(), "n.md"),
-		Turns: []Turn{{provider.RoleUser, "explain @src/rules/derive.ts:1-60"}},
+		Turns: []Turn{{provider.RoleUser, "explain @src/core/derive.ts:1-60"}},
 	}
 	if err := s.Save(); err != nil {
 		t.Fatal(err)
@@ -242,7 +242,7 @@ func TestTranscriptHoldsNoFileContent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(data), "@src/rules/derive.ts:1-60") {
+	if !strings.Contains(string(data), "@src/core/derive.ts:1-60") {
 		t.Error("ref pointer missing from transcript")
 	}
 	// The whole design rests on this: pointers, not bytes.

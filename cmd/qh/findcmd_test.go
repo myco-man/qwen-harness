@@ -20,8 +20,8 @@ func seedTree(t *testing.T) string {
 			t.Fatal(err)
 		}
 	}
-	write("src/rules/conditions.ts", "const LADDER = [\n  'Disadvantage',\n]\nexport const MAX = 6\n")
-	write("src/rules/hp.ts", "export function effectiveMaxHp() {}\n")
+	write("src/core/status.ts", "const LADDER = [\n  'Disadvantage',\n]\nexport const MAX = 6\n")
+	write("src/core/health.ts", "export function effectiveMaxHp() {}\n")
 	write("README.md", "mentions LADDER in prose\n")
 	// Both of these must be skipped, not merely ranked low.
 	write("node_modules/pkg/index.js", "const LADDER = 'vendored'\n")
@@ -50,7 +50,7 @@ func TestSearchTreeFindsMatchesWithPathAndLine(t *testing.T) {
 		}
 	}
 	joined := strings.Join(paths, " ")
-	if !strings.Contains(joined, "conditions.ts") {
+	if !strings.Contains(joined, "status.ts") {
 		t.Errorf("missed the real match: %v", paths)
 	}
 }
@@ -74,7 +74,7 @@ func TestSearchTreeSkipsVendorAndDotDirs(t *testing.T) {
 }
 
 // A generated data file is too large to ground on; matching inside it yields
-// a ref that cannot be used. This project has a 380 KB spells.json.
+// a ref that cannot be used. A generated data file can be hundreds of KB.
 func TestSearchTreeSkipsOversizeFiles(t *testing.T) {
 	root := seedTree(t)
 	hits, _, err := searchTree(root, regexp.MustCompile("LADDER"), "", 50)

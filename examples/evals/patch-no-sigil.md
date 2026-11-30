@@ -17,4 +17,4 @@
 }
 ---
 
-Add an exported function `isUnconscious(character: Character): boolean` returning true when hp.current is 0. Report the target file path with no leading @ sigil. @src/rules/conditions.ts
+Add an exported function `isDown(subject: Subject): boolean` returning true when health.current is 0. Report the target file path with no leading @ sigil. @examples/fixtures/status.ts

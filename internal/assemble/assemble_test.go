@@ -27,7 +27,7 @@ func asstTurn(text string) session.Turn {
 func TestBuildPutsPinnedInSystem(t *testing.T) {
 	got, err := Build(Input{
 		SystemPrompt: "be terse",
-		Pinned:       "2014 rules only",
+		Pinned:       "house conventions apply",
 		Turns:        []session.Turn{userTurn("q")},
 		Budget:       DefaultBudget(8192, 2048),
 	})
@@ -37,7 +37,7 @@ func TestBuildPutsPinnedInSystem(t *testing.T) {
 	if !strings.Contains(got.Request.System, "be terse") {
 		t.Errorf("system lost the profile prompt: %q", got.Request.System)
 	}
-	if !strings.Contains(got.Request.System, "2014 rules only") {
+	if !strings.Contains(got.Request.System, "house conventions apply") {
 		t.Errorf("system lost the pinned section: %q", got.Request.System)
 	}
 }

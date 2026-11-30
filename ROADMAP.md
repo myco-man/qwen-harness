@@ -27,9 +27,9 @@ constrained output. The harness owns control flow; the model does local work onl
 A session stores **pointers**, resolved fresh at prompt-assembly time.
 
 ```
-@src/rules/derive.ts            whole file
-@src/rules/derive.ts:40-90      line range
-@src/rules/derive.ts#deriveAc   symbol (phase 3+)
+@src/core/derive.ts            whole file
+@src/core/derive.ts:40-90      line range
+@src/core/derive.ts#deriveAc   symbol (phase 3+)
 ```
 
 A ref on disk is `{path, range, size, sha256, mtime}` — metadata only, no content.
@@ -163,7 +163,7 @@ New command: **`qh refs`** dry-runs resolution — paths, line counts, token est
 hashes, git recoverability, staleness — and sends nothing. Exits nonzero when refs were
 written but none resolved.
 
-**Measured** on the dnd repo and the live 4B:
+**Measured** against a real TypeScript codebase and the live 4B:
 
 ```
 startup 178µs · 1 ref in 3.114ms · ttft 328ms · total 1.151s · prompt 739 (729 cached)
@@ -181,7 +181,7 @@ that means process init. Resolution runs concurrently across refs: ~3 ms for one
 provenance, ~2.2 ms each for three with `-no-git`.
 
 Verified behaviours:
-- **Guards.** The 379 KB `spells.json` is refused with the limit, the actual size, and a
+- **Guards.** A 379 KB generated data file is refused with the limit, the actual size, and a
   suggested range — never silently truncated. Binary files (NUL) refused. Directories,
   missing files, inverted ranges, start-past-EOF all refused with a reason.
 - **Partial failure.** One bad path does not sink the good refs beside it.

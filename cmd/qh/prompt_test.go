@@ -32,8 +32,8 @@ func TestRefSourceExcludesCapturedMaterial(t *testing.T) {
 
 // A ref the user actually typed must still work.
 func TestRefSourceKeepsTypedRefs(t *testing.T) {
-	p := promptParts{Typed: "explain @src/rules/hp.ts:1-40", Piped: "@Override"}
-	if !strings.Contains(p.RefSource(), "@src/rules/hp.ts:1-40") {
+	p := promptParts{Typed: "explain @src/core/health.ts:1-40", Piped: "@Override"}
+	if !strings.Contains(p.RefSource(), "@src/core/health.ts:1-40") {
 		t.Errorf("typed ref lost: %q", p.RefSource())
 	}
 	if strings.Contains(p.RefSource(), "@Override") {

@@ -11,21 +11,16 @@ Scale: **Strong** (use it for this) · **Usable** (right most of the time, check
 
 The same question, same model, ninety seconds apart.
 
-**Unaided** — "what are the six exhaustion levels in 2014 D&D?"
+The question asked for the six levels of a status-effect ladder in a versioned ruleset: a
+detail where two editions disagree and the codebase implements exactly one of them.
 
-> Level 1: −1 penalty to ability checks and attack rolls. Level 2: −2 … Level 6: −6 and a
-> DC 13 Constitution save.
+**Unaided**, it produced a flat numeric penalty per level — the *other* edition's rule —
+and finished with a saving throw that exists in neither. It was fluent and confidently
+structured, and it was the precise mistake the codebase's own conventions document exists
+to prevent.
 
-Entirely wrong, and wrong in the specific way this project's own `CLAUDE.md` warns about: it
-produced a flat −X ladder, which is the *2024* rules, padded out with invention.
-
-**Grounded with `@src/rules/conditions.ts` and `@src/rules/max-hp.ts:1-40`:**
-
-> Level 1 disadvantage on ability checks. Level 2 halves speed. Level 3 disadvantage on
-> attack rolls and saving throws. Level 4 halves hit point maximum. Level 5 reduces speed to
-> 0. Level 6 results in death. Cumulative, the 2014 ladder.
-
-Correct, complete, cumulative, correctly attributed.
+**Grounded on the two files that define the ladder**, it gave all six effects in order,
+described them correctly as cumulative, and attributed them to the right edition.
 
 **That gap is the entire value proposition.** A 4B's parametric memory is not a source of
 truth about anything that matters. The harness's job is to make sure the answer comes from a
@@ -38,12 +33,12 @@ unusable and reliable.
 
 | Task | Evidence |
 |---|---|
-| Explaining a file or range you point at | `@src/rules/hp.ts:1-30` summarised accurately, including the no-randomness design and the death-save counter scheme |
+| Explaining a file or range you point at | A 30-line range summarised accurately, including a deliberate no-randomness design and a counter-based state scheme it had to infer from the code |
 | Structured extraction to a schema | `qh exports` 5/5 schema-valid, and still 5/5 through a proxy that refuses all constrained decoding |
 | Data reshaping (CSV→JSON and similar) | correct once piped input actually reached the model — see the bug note below |
 | Commit messages from a diff | "Fix temporary health reduction by applying damage only when temp is positive" — specific and right |
 | Short code from a clear spec | `ClampInt` correct and idiomatic first try |
-| Terse factual answers | Reynolds number explained correctly; Re = 99,600 computed correctly for water at 20 °C in a 5 cm pipe at 2 m/s |
+| Terse factual answers | A dimensionless-number definition explained correctly, and the value computed correctly from supplied quantities (water at 20 °C, 5 cm pipe, 2 m/s) |
 | Rephrasing, tightening, tone changes — **one shot** | revision under three simultaneous constraints, 5/5 |
 
 The pattern: **the material is in the prompt, and the task is one transformation.**
@@ -71,10 +66,10 @@ The pattern: **the material is in the prompt, and the task is one transformation
 
 | Task | Why |
 |---|---|
-| **Any factual recall without a ref** | The exhaustion result above. Rules, APIs, versions, history, library behaviour — it will answer fluently and be wrong. This is the single most important line in this document. |
+| **Any factual recall without a ref** | The ruleset result above. Rules, APIs, versions, history, library behaviour — it will answer fluently and be wrong. This is the single most important line in this document. |
 | Reasoning across a whole codebase | Nothing retrieves for you. Refs are manual, and the budget fits roughly one medium file. |
 | Multi-step agentic work | There is no tool calling, no shell access, no loop that acts. The harness deliberately holds control flow; the model only transforms. |
-| Arithmetic or logic you will not check | It got Reynolds right; that is not evidence it gets the next one right. |
+| Arithmetic or logic you will not check | It got one fluid-dynamics calculation right; that is not evidence it gets the next one right. |
 | Anything where a confident wrong answer is costly | A 4B's failure mode is fluent fabrication, not visible confusion. |
 
 ## Hard ceilings
@@ -113,8 +108,8 @@ So a large ref is **one slow turn per file, then sub-second follow-ups** — whi
 why refs are ordered before the question. The practical rule: ground generously, then ask
 many questions against the same material. Switching files mid-session costs a fresh 20-30 s.
 
-The 379 KB `spells.json` is still refused with a suggested line range rather than silently
-truncated.
+A 379 KB generated data file is still refused with a suggested line range rather than
+silently truncated.
 
 **Throughput.** ~27-35 tok/s, TTFT 250-400 ms warm. A short answer is 1-5 s; a long one 10-50 s.
 Prompt caching is doing heavy lifting: 99% cache hits were measured on later turns of a
@@ -136,7 +131,7 @@ speak the same dialect. None has been run, and `Caps()` probes nothing.
 
 ## Where the harness adds the most, ranked
 
-1. **Refs.** Turns fabrication into quotation. The exhaustion result is the whole argument.
+1. **Refs.** Turns fabrication into quotation. The ruleset result is the whole argument.
 2. **Schema + validate-retry.** Makes a 4B produce valid structure *mechanically*, including
    on a backend with no constrained decoding at all.
 3. **Brevity defaults.** 340 → 76 words on the same question, and 4× less context burned per

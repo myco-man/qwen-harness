@@ -23,17 +23,17 @@ func seed(t *testing.T, dir, name, content string) string {
 
 const threeLines = "one\ntwo\nthree\n"
 
-// A real delegation run returned "file": "@src/rules/conditions.ts", leaking
+// A real delegation run returned "file": "@src/core/status.ts", leaking
 // the ref sigil. Anything applying that verbatim writes to a file named "@src".
 func TestCleanPathStripsTheRefSigil(t *testing.T) {
 	tests := map[string]string{
-		"@src/rules/conditions.ts": "src/rules/conditions.ts",
-		"src/rules/conditions.ts":  "src/rules/conditions.ts",
-		`"@src/a.ts"`:              "src/a.ts",
-		"@src/a.ts:40":             "src/a.ts",
-		"@src/a.ts:40-90":          "src/a.ts:40-90",
-		"./src/a.ts":               "src/a.ts",
-		"  @src/a.ts  ":            "src/a.ts",
+		"@src/core/status.ts": "src/core/status.ts",
+		"src/core/status.ts":  "src/core/status.ts",
+		`"@src/a.ts"`:         "src/a.ts",
+		"@src/a.ts:40":        "src/a.ts",
+		"@src/a.ts:40-90":     "src/a.ts:40-90",
+		"./src/a.ts":          "src/a.ts",
+		"  @src/a.ts  ":       "src/a.ts",
 	}
 	for in, want := range tests {
 		if got := CleanPath(in); got != want {
@@ -59,7 +59,7 @@ func TestResolveRefusesEscapes(t *testing.T) {
 	}
 
 	// And a legitimate nested path is allowed.
-	got, err := Resolve(root, "src/rules/a.ts")
+	got, err := Resolve(root, "src/core/a.ts")
 	if err != nil {
 		t.Fatalf("Resolve of a contained path failed: %v", err)
 	}

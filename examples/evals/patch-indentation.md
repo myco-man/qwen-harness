@@ -17,4 +17,4 @@
 }
 ---
 
-Add an exported function `isUnconscious(character: Character): boolean` returning true when hp.current is 0. Every declaration in this file starts at column 0 with no leading indentation; match that exactly. @src/rules/conditions.ts
+Add an exported function `isDown(subject: Subject): boolean` returning true when health.current is 0. Every declaration in this file starts at column 0 with no leading indentation; match that exactly. @examples/fixtures/status.ts

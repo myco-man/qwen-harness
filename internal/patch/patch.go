@@ -10,7 +10,7 @@
 // Three guards, each from an observed failure rather than imagination:
 //
 //   - **Path sanitising.** A real delegation run returned
-//     `"file": "@src/rules/conditions.ts"`, leaking the ref sigil into the
+//     `"file": "@src/core/status.ts"`, leaking the ref sigil into the
 //     output. Anything applying that verbatim writes to a file named "@src".
 //   - **Containment.** A path escaping the working directory is refused. A
 //     model that invents `../../etc/hosts` must not be able to reach it.

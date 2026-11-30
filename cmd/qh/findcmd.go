@@ -104,7 +104,7 @@ var skipDirs = map[string]bool{
 }
 
 // maxFileBytes skips anything too large to be source. Generated data files are
-// the common case — this project has a 380 KB spells.json — and matching
+// the common case — a generated data file can be hundreds of KB — and matching
 // inside them produces refs no one can use.
 const maxFileBytes = 512 << 10
 

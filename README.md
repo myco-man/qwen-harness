@@ -17,21 +17,16 @@ That is not an aesthetic preference. It is what the measurements forced.
 
 Same model, same question, ninety seconds apart.
 
-**Unaided** — "what are the six exhaustion levels in 2014 D&D?"
+The question asked for the six levels of a status-effect ladder in a versioned ruleset —
+the kind of detail where two editions disagree and only one of them is implemented.
 
-> Level 1: −1 penalty to ability checks and attack rolls. Level 2: −2 … Level 6: −6 and a
-> DC 13 Constitution save.
+**Unaided**, it answered with a flat numeric penalty per level, which is the *other*
+edition's rule, and closed with a saving throw that appears in neither. Fluent,
+confidently structured, entirely wrong.
 
-Confident, fluent, and entirely wrong — a flat penalty ladder from a different edition,
-padded out with invention.
-
-**Grounded with `@src/rules/conditions.ts`:**
-
-> Level 1 disadvantage on ability checks. Level 2 halves speed. Level 3 disadvantage on
-> attack rolls and saving throws. Level 4 halves hit point maximum. Level 5 reduces speed
-> to 0. Level 6 results in death. Cumulative, the 2014 ladder.
-
-Correct, complete, correctly attributed.
+**Grounded on the file that defines the ladder**, it gave all six effects in order,
+correctly described them as cumulative, and correctly attributed them to the edition
+actually in use.
 
 **A 4B's memory is not a source of truth about anything that matters.** Every feature here
 exists to make the answer come from a file instead of from the weights.
@@ -48,8 +43,8 @@ make check       # fmt, vet, tests
 
 ```bash
 qh what is a mutex                          # a bare question just works
-qh "explain @src/rules/hp.ts:1-40"          # grounded on a file range
-qh find EXHAUSTION_LADDER src               # locate candidate refs by content
+qh "explain @src/core/health.ts:1-40"       # grounded on a file range
+qh find retryBackoff src                    # locate candidate refs by content
 git diff --staged | qh commit               # verbs read stdin
 qh repl                                     # full-screen interactive UI
 qh eval                                     # the quality suite; exits nonzero on failure

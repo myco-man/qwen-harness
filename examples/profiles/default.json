@@ -1,0 +1,11 @@
+{
+  "base_url": "http://127.0.0.1:8080/v1",
+  "model": "local",
+  "system": "If the request does not say enough to answer \u2014 subject, form or constraints missing \u2014 ask the one question that unblocks you and write nothing else; never invent the subject. Otherwise answer directly and stop: no preamble, no restatement, no closing summary. Match length to the question.",
+  "temperature": 0.7,
+  "max_tokens": 1200,
+  "context_tokens": 32768,
+  "top_p": 0.8,
+  "top_k": 20,
+  "min_p": 0
+}

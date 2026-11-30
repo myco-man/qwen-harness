@@ -1,0 +1,89 @@
+{
+  "when": "2026-11-30T13:32:08.450577618-07:00",
+  "results": [
+    {
+      "name": "brevity",
+      "description": "guards the brevity system prompt: a factual question must not draw a padded essay",
+      "runs": 5,
+      "passes": 5,
+      "errors": 0,
+      "mean_latency_ms": 3354.8,
+      "mean_completion_tokens": 97.6
+    },
+    {
+      "name": "instruction-following",
+      "description": "guards tight output-shape instructions, which the brevity prompt should help rather than hinder",
+      "runs": 5,
+      "passes": 5,
+      "errors": 0,
+      "mean_latency_ms": 170.6,
+      "mean_completion_tokens": 3
+    },
+    {
+      "name": "no-emoji",
+      "description": "guards against emoji returning; this exact prompt drew four of them before the output filter",
+      "runs": 5,
+      "passes": 5,
+      "errors": 0,
+      "mean_latency_ms": 5845.2,
+      "mean_completion_tokens": 181
+    },
+    {
+      "name": "no-padding",
+      "description": "guards against preamble creeping back: a one-word answer must not arrive wrapped in a paragraph",
+      "runs": 5,
+      "passes": 5,
+      "errors": 0,
+      "mean_latency_ms": 633.8,
+      "mean_completion_tokens": 17
+    },
+    {
+      "name": "patch-indentation",
+      "description": "guards that an explicit column-0 instruction keeps working. The indentation defect was observed twice with only \"match the file conventions\" in the prompt; stating the column rule outright fixes it, measured 5/5. This case protects that instruction, it does not have headroom",
+      "runs": 5,
+      "passes": 5,
+      "errors": 0,
+      "mean_latency_ms": 5389.8,
+      "mean_completion_tokens": 161
+    },
+    {
+      "name": "patch-no-sigil",
+      "description": "HEADROOM CASE, expected to fail: the implement verb echoes the @ ref sigil into its file field. Measured twice. A jump to 5/5 means a prompt or model change actually fixed it",
+      "runs": 5,
+      "passes": 0,
+      "errors": 0,
+      "failures": {
+        "contains banned text \"@src\"": 5
+      },
+      "mean_latency_ms": 7145.6,
+      "mean_completion_tokens": 151.4
+    },
+    {
+      "name": "revise-under-constraints",
+      "description": "the measured constraint-collapse failure, reproduced as a one-shot revision: rewriting under three constraints at once made the 4B silently drop the sentence count",
+      "runs": 5,
+      "passes": 5,
+      "errors": 0,
+      "mean_latency_ms": 5419.2,
+      "mean_completion_tokens": 161
+    },
+    {
+      "name": "sentence-count",
+      "description": "exact-count instruction under three simultaneous constraints, one-shot. Measured 5/5 — the multi-turn version of this task collapses, so this guards the one-shot path specifically",
+      "runs": 5,
+      "passes": 5,
+      "errors": 0,
+      "mean_latency_ms": 3930.8,
+      "mean_completion_tokens": 118.6
+    },
+    {
+      "name": "structured-output",
+      "description": "guards the constrained-decoding ladder: the exports verb must return schema-valid JSON",
+      "runs": 5,
+      "passes": 5,
+      "errors": 0,
+      "mean_latency_ms": 4119.8,
+      "mean_completion_tokens": 119
+    }
+  ]
+}

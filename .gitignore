@@ -1,0 +1,14 @@
+# Local build output. `make build` drops the binary here; `make install` puts
+# it on $PATH instead, which is the normal path.
+/qh
+
+# Eval baselines are machine- and model-specific: the numbers in them describe
+# one backend on one box. docs/eval-baseline.json is tracked deliberately as a
+# reference point, but ad-hoc runs saved elsewhere are not.
+/eval-*.json
+/baseline*.json
+
+# Scratch
+*.tmp
+*.qh-tmp
+*.conflict-*.md
